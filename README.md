@@ -259,7 +259,7 @@ assets/
     typography fixtures and visual reference assets
 ```
 
-The `examples/` directory includes a synthetic chat-archive fixture for testing source preservation, message boundaries, links, and PDF rendering.
+Runnable converter fixtures and tests live with their owning tool repositories. The `examples/` directory remains available for reusable standards examples.
 
 ## AI handoff workflows
 

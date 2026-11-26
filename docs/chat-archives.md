@@ -28,11 +28,13 @@ entries/yyyy/yyyy-mm-dd-topic/
             conversation-export.md
     output/
         pdf/
-            conversation.pdf
-            conversation.render.json
+            conversation-technical.pdf
+            conversation-technical.render.json
+            conversation-reader.pdf
+            conversation-reader.render.json
 ```
 
-The README records provenance and provides the reading link. The Markdown remains the immutable source. The PDF and render report are derivatives. Preserve a later official export as another primary source; do not overwrite the provisional export with it.
+The README records provenance and provides the reading link. The Markdown remains the immutable source. The PDFs and per-edition render reports are derivatives. Preserve a later official export as another primary source; do not overwrite the provisional export with it.
 
 Only create directories that have a purpose. If the archive repository has no remote, apply [repository backup guidance](git-repository-backups.md). For byte-preserved primary sources, use an appropriate `.gitattributes` rule such as `entries/**/primary/** -text` to prevent line-ending conversion. Review all proposed files before committing; storing an archive privately and publishing it are separate decisions.
 
@@ -42,84 +44,71 @@ The routine file-based reading edition uses the Nothing Sans reading setting: Li
 
 This is the selected archive-reading profile. The existing system-font chat component fixtures and document typography remain available for their established purposes; this workflow does not silently restyle them.
 
-Nothing Sans files are supplied locally by the license holder, remain ignored, and are never committed as standalone files. The PDF embeds subsets only for authorized use. Do not embed San Francisco in PDFs. The converter isolates its font configuration and rejects unexpected substitutions. Source characters absent from the configured fonts stop conversion rather than being replaced. Supply a locally available, appropriately licensed emoji font with `--emoji-font` when needed. A local Noto Emoji font is also discovered at `.local/chat-pdf/noto-emoji.ttf`; keep its OFL license beside it. No font is downloaded during rendering.
+Nothing Sans files are supplied locally by the license holder, remain ignored, and are never committed as standalone files. The PDF embeds subsets only for authorized use. Do not embed San Francisco in PDFs. The converter isolates its font configuration and rejects unexpected substitutions. Source characters absent from the configured fonts stop conversion rather than being replaced. Supply a locally available, appropriately licensed emoji font with `--emoji-font` when needed. In the tool checkout, a local Noto Emoji font is also discovered at `.local/chat-pdf/noto-emoji.ttf`; keep its OFL license beside it. No font is downloaded during rendering.
 
-## Install the converter dependencies
+## Converter ownership and installation
 
-Run from a local standards checkout. These commands create an ignored environment; they do not install into the system Python:
+`chat-pdf-convert` is a standalone Tool Repository. It owns the executable launcher, rendering implementation, runtime stylesheet, dependencies, fixtures, tests, and installation instructions. This standards repository owns the archive procedure and typography policy; it does not carry a second converter implementation.
 
-```sh
-python3 -m venv .venv-chat-pdf
-.venv-chat-pdf/bin/python -m pip install -r assets/typography/chat-pdf-requirements.txt
-```
-
-Pandoc, Poppler (`pdfinfo`, `pdffonts`, `pdftoppm`), and WeasyPrint's native Pango libraries must also be available. Use a supplied workspace runtime when it already provides them. On macOS with Homebrew, a typical native setup is:
-
-```sh
-brew install pandoc pango poppler
-```
-
-If the macOS loader cannot find the Pango libraries, set their location for the command rather than changing a global shell profile:
-
-```sh
-export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib"
-```
-
-The font directory defaults to `assets/typefaces/sansserif/` in the standards checkout. It must contain the Light, LightItalic, Book, BookItalic, SemiBold, SemiBoldItalic, and Bold Nothing Sans OTF files. An alternate local directory can be supplied with `--font-dir`. JetBrains Mono comes from the repository's open-licensed `assets/typefaces/monospace/` directory. Keep its license with any copied standalone files.
+Install the tool's dependencies and locally licensed fonts according to its README, then expose its launcher through a symlink in an existing command directory on `PATH`. Keep machine-local symlink targets and private paths out of public standards. The launcher uses the tool checkout's own environment and keeps the caller's working directory unchanged.
 
 ## Render a supplied Markdown file
 
-The executable is [`bin/render-chat-pdf`](../bin/render-chat-pdf). With no arguments it prints usage and makes no changes. For the `## Prompt:` / `## Response:` exporter format:
+From the directory containing the source:
 
 ```sh
-.venv-chat-pdf/bin/python bin/render-chat-pdf /path/to/conversation-export.md --output /path/to/conversation.pdf --source-label "Third-party Markdown export"
+chat-pdf-convert conversation.md
 ```
 
-Paths above are placeholders. The output must differ from the source. Existing PDFs and reports are refused unless `--force` is supplied; use that option only for a deliberate replacement of derivatives.
-
-For another Markdown shape, render the whole document without inventing message roles:
+This creates `conversation-technical.pdf`, `conversation-reader.pdf`, and a `.render.json` report for each beside the input. `--output output/reading.pdf` chooses a base; edition suffixes are added automatically. Use `--edition technical` or `--edition reader` when only one is wanted. Automatic format detection recognizes parsed level-two `Prompt:` / `Response:` exporter headings; otherwise it renders the whole document without inferred roles. The inferred choice is printed and recorded in the report. Headings inside fenced code remain code. Use an explicit format when automatic recognition would be ambiguous:
 
 ```sh
-.venv-chat-pdf/bin/python bin/render-chat-pdf /path/to/conversation.md --format markdown --output /path/to/conversation.pdf
+chat-pdf-convert conversation.md --format exporter
+chat-pdf-convert conversation.md --format markdown
+chat-pdf-convert conversation.md --output output/reading.pdf
 ```
 
-The exporter adapter uses parsed Markdown headings, so headings inside fenced code remain code. It preserves repeated prompts and unequal user/assistant counts. `--format markdown` reports no inferred message count. Other provider export formats, provider JSON imports, automatic conversation extraction, and branch reconciliation are outside this converter's current scope.
+The technical edition retains role labels and per-message timestamp/model headers. The reader uses configurable display names and omits recognized timestamp/model header paragraphs. Conversation body wording, dates, links, and global export metadata remain. Keep personal display settings in the tool's ignored local configuration, never in public standards.
+
+The reader may add an editorial subtitle drawn from bounded conversation excerpts using an available on-device model. No cloud fallback is part of the routine. Cached suggestions remain private local derivatives. When generation is unavailable the tool reports a title-based fallback. Review generated wording for accuracy and emphasis, use `--byline TEXT` to supply a chosen subtitle, or `--no-byline` to omit it. Subtitle text and generation method belong in the render report; generated cover text must never be confused with transcript text.
+
+The source is unchanged. Existing PDFs and reports are refused unless `--force` is supplied for a deliberate replacement of derivatives. Other provider export formats, provider JSON imports, automatic conversation extraction, and branch reconciliation remain outside the converter's current scope.
 
 The source status defaults to `unverified`. Use `--source-status partial` for a known partial source. `--source-status compared` requires a `--comparison-note` describing the evidence and remaining limits. This is an operator-reported source status, not a verification that the renderer performs or a claim that every provider message exists in the source.
 
 The converter:
 
 - Reads the source without modifying it, disables Markdown smart-punctuation rewriting, and treats raw HTML and TeX as source text rather than executable content.
-- Preserves exported order, text, Markdown structure, timestamps, model labels, and supported links. Cover notes and speaker labels are explicitly part of the derivative.
+- Preserves exported order, text, Markdown structure, and supported links in both editions. The technical edition also retains message timestamp/model headers; reader header omissions and display-name changes are explicit editorial treatments. Cover notes and subtitles belong to the derivative.
 - Represents images as linked descriptions. For a linked image, both the image destination and the surrounding link remain available. No remote image or other source resource is fetched.
 - Replaces supported image-group components with descriptive notices containing their exported queries. Unsupported characters or components that cannot be rendered faithfully require review; do not invent replacements.
 - Keeps HTTP, HTTPS, mailto links, and internal anchor and footnote jumps clickable. Other targets, including relative filesystem links and active-content schemes, become visibly inactive descriptions. This prevents local path resolution and active content in the reading edition; original URLs remain in the unchanged source.
-- Checks extracted PDF text in order, link destinations, page bounds, source SHA-256, and embedded fonts before installing the output.
+- Checks extracted PDF text in order, link destinations, page bounds, source SHA-256, and embedded fonts for all selected editions before installing any output.
 - Writes a `.render.json` report beside the PDF with message counts when available, transformation counts, source and PDF hashes, dependency and stylesheet versions, font hashes, and check results. It records visual review as pending.
 
 The report deliberately omits absolute source and font paths. The PDF and report still contain source-derived titles, filenames, text, and link destinations; they are not automatically sanitized public artifacts.
 
 ## Review the actual PDF
 
-Use the synthetic [component fixture](../examples/chat-archive/conversation-export.md) when changing the renderer or stylesheet. Keep private transcripts out of public fixtures and test logs.
+Use the standalone tool's synthetic component fixture when changing its renderer or stylesheet. Keep private transcripts out of tracked fixtures and test logs.
 
-With the local fonts and dependencies available, run the preservation and failure-boundary checks from the standards root:
+With the local fonts and dependencies available, run the preservation and failure-boundary checks from the converter checkout:
 
 ```sh
-.venv-chat-pdf/bin/python -m unittest discover -s tests -p test_chat_pdf.py -v
+.venv/bin/python -m unittest discover -s tests -p test_chat_pdf.py -v
 ```
 
 Inspect the generated PDF, not just HTML or extracted text:
 
 ```sh
-pdfinfo /path/to/conversation.pdf
-pdffonts /path/to/conversation.pdf
-pdftoppm -scale-to 1200 -png /path/to/conversation.pdf /path/to/private-review/page
+pdfinfo /path/to/conversation-reader.pdf
+pdffonts /path/to/conversation-reader.pdf
+pdftoppm -scale-to 1200 -png /path/to/conversation-reader.pdf /path/to/private-review/page
 ```
 
-Create the private review directory first. Review every page, using contact sheets for long transcripts and full-size pages for small text or suspected defects. Check speaker transitions, headings near page ends, paragraph flow, tables, code, long URLs, emphasis, images and captions, glyphs, page numbering, and the beginning and final source passage. Open representative links. Re-render after any layout change and repeat the affected review. Test-print at 100% when a physical print edition is intended.
+Create the private review directory first. Review both editions and any generated subtitle. Review every page, using contact sheets for long transcripts and full-size pages for small text or suspected defects. Check speaker transitions, headings near page ends, paragraph flow, tables, code, long URLs, emphasis, images and captions, glyphs, page numbering, and the beginning and final source passage. Open representative links. Re-render after any layout change and repeat the affected review. Test-print at 100% when a physical print edition is intended.
 
-Automated text extraction can miss visual defects; bounds checks cannot establish readable spacing. Text comparison normalizes whitespace, Unicode compatibility forms, and nonprinting variation selectors; it does not prove the visual appearance of a glyph. Passing the renderer's checks is not visual approval. Record visual-review completion and limitations in the entry README without rewriting the automatically generated report's checks.
+Automated text extraction can miss visual defects; bounds checks cannot establish readable spacing. Text comparison normalizes whitespace, Unicode compatibility forms, nonprinting variation selectors, and format controls; it does not prove the visual appearance of a glyph. Passing the renderer's checks is not visual approval. Record visual-review completion and limitations in the entry README without rewriting the automatically generated report's checks.
 
 ## Public reuse and completion
 

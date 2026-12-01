@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# -------------------------------------------------
+# ------------------------------------------------
 # --    load-standards-interactive-prompt.sh    --
-# -------------------------------------------------
+# ------------------------------------------------
 # description: Print and copy the interactive terminal session prompt.
 #
 # This script extracts the first fenced text block from

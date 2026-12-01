@@ -119,9 +119,9 @@ install_shim() {
 
 	cat > "$shim_path" <<'SHIM'
 #!/usr/bin/env bash
-# ---------------------------
+# --------------------------
 # --    sync-standards    --
-# ---------------------------
+# --------------------------
 # description: Refresh this repository's vendored standards files.
 
 set -euo pipefail

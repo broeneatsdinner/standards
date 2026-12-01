@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# -------------------------------------------------
+# -----------------------------------------------
 # --    load-aider-initialization-prompt.sh    --
-# -------------------------------------------------
+# -----------------------------------------------
 # description: Print and copy the Aider project initialization prompt.
 
 set -u

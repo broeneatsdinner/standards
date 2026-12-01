@@ -1,6 +1,6 @@
 # Nothing Sans
 
-This document records how to set the Nothing LLC and Howblue Ltd brand typeface so it looks the way it does on [noth-ing.com/about](https://noth-ing.com/about/), and what goes wrong when it is set any other way. It exists so the next project starts from the setting that works instead of rediscovering it.
+This document records how to set the Nothing LLC and Howblue Ltd brand typeface, which is also the license holder's canonical typeface for personal work, so it looks the way it does on [noth-ing.com/about](https://noth-ing.com/about/), and what goes wrong when it is set any other way. It exists so the next project starts from the setting that works instead of rediscovering it.
 
 It applies to noth-ing.com and to the project photo sites described in [docs/photo-sites.md](photo-sites.md), which set the face the same way and extend it to longer pages: rendered notes, lists, tables, and links.
 
@@ -129,7 +129,7 @@ These were tested on a light-background photo-essay site in October 2026 and sho
 
 - **San Francisco cannot be the cross-platform brand face.** It renders through `-apple-system` on Apple devices only. Apple's license does not allow self-hosting it on the web or embedding it in PDFs, even though the file's embedding flags are blank. For text that must look the same on Windows, Linux, and in PDFs, embed a font you are licensed to embed.
 - **Inter** (SIL Open Font License) was evaluated as the licensed stand-in for San Francisco and rejected on taste: it read as dated rather than editorial.
-- The sans-serif and serif files are licensed to and used by Nothing LLC and Howblue Ltd. Serve and embed them only on behalf of those companies.
+- The sans-serif and serif files are licensed to Nothing LLC and Howblue Ltd. They are the license holder's canonical typeface: serve and embed them for those companies and for the license holder's own branding and personal work, such as personal web pages, family histories, and archive reading PDFs. Never commit the files or share them as standalone downloads.
 
 ## The poster register
 

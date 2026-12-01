@@ -14,7 +14,7 @@ Use the current working typeface system:
 | `Söhne` | Core sans-serif: modern, precise, operator-focused, quietly technical |
 | `AGaramondPro-Regular` | Snow Peak reference serif: heritage, elegant, catalog/lifestyle |
 | `Proxima` | Snow Peak reference sans-serif: warm, clean, commercial, useful for product tables and gear ledgers |
-| `Nothing Sans` | Nothing LLC brand sans: set large, light, and untouched; see `docs/nothing-sans.md` before using it |
+| `Nothing Sans` | Nothing LLC brand sans and the canonical face for personal work: set large, light, and untouched; see `docs/nothing-sans.md` before using it |
 
 Compare type decisions against these pairings:
 
@@ -29,7 +29,7 @@ Keep the analysis practical and visual.
 
 Do not make the discussion academic unless asked.
 
-The brand font files in `assets/typefaces/` (sans-serif and serif) are licensed to and used by Nothing LLC and Howblue Ltd; use them, but never commit them, here or in any repository that copies them. Do not commit or share font files that neither company holds a license for.
+The brand font files in `assets/typefaces/` (sans-serif and serif) are licensed to Nothing LLC and Howblue Ltd, and are also the license holder's canonical face for personal work; use them for either, but never commit them, here or in any repository that copies them. Do not commit or share font files that neither company holds a license for.
 
 When the work uses `Nothing Sans`, start from the setting in `docs/nothing-sans.md` rather than tuning it from scratch.
 

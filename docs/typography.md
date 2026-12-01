@@ -18,7 +18,7 @@ The standards repository has four typography systems, and the brand face has two
 
 | Making | System | Faces | Authority |
 | --- | --- | --- | --- |
-| A Nothing LLC or Howblue Ltd web page, or a project photo site | Nothing Sans brand setting | Nothing Sans (Light, Book, SemiBold, Bold) | [docs/nothing-sans.md](nothing-sans.md), [`assets/typefaces/nothing-sans.css`](../assets/typefaces/nothing-sans.css), [docs/photo-sites.md](photo-sites.md) |
+| A Nothing LLC or Howblue Ltd web page, a personal web page, or a project photo site | Nothing Sans brand setting | Nothing Sans (Light, Book, SemiBold, Bold) | [docs/nothing-sans.md](nothing-sans.md), [`assets/typefaces/nothing-sans.css`](../assets/typefaces/nothing-sans.css), [docs/photo-sites.md](photo-sites.md) |
 | A poster, cover, or other print or display piece | Nothing Sans poster register | Nothing Sans (Book, Medium, Bold, ExtraBold) | "The poster register" in [docs/nothing-sans.md](nothing-sans.md#the-poster-register), [`assets/typography/nothing-poster-specimen.html`](../assets/typography/nothing-poster-specimen.html), [`assets/typography/culture-shopping-tag.html`](../assets/typography/culture-shopping-tag.html) |
 | A file-based LLM conversation archive rendered as a reading PDF | Nothing Sans archive reading profile | Nothing Sans; JetBrains Mono for code | [docs/chat-archives.md](chat-archives.md); runtime implementation in the standalone `chat-pdf-convert` tool |
 | A chat export, transcript, report, or formal document rendered to HTML or PDF | Chat and document typography (this document) | System UI fonts | this document, [`assets/typography/`](../assets/typography/) |

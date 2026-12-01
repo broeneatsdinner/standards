@@ -25,7 +25,7 @@ The system should feel:
 
 ## Owned brand typeface
 
-`Nothing Sans` is the brand typeface of Nothing LLC and Howblue Ltd, which hold its license; its files are in `assets/typefaces/`. It is at its best set the way [noth-ing.com/about](https://noth-ing.com/about/) sets it: Light paragraphs at 24px, Book for small text, a short and very large Bold headline, and letter-spacing left at 0. See [docs/nothing-sans.md](nothing-sans.md) for the full setting, its known spacing issues, what was tried and rejected, and how to evaluate changes. The project photo sites use the same setting; see [docs/photo-sites.md](photo-sites.md).
+`Nothing Sans` is the brand typeface of Nothing LLC and Howblue Ltd, which hold its license, and the license holder's canonical typeface for personal work too; its files are in `assets/typefaces/`. It is at its best set the way [noth-ing.com/about](https://noth-ing.com/about/) sets it: Light paragraphs at 24px, Book for small text, a short and very large Bold headline, and letter-spacing left at 0. See [docs/nothing-sans.md](nothing-sans.md) for the full setting, its known spacing issues, what was tried and rejected, and how to evaluate changes. The project photo sites use the same setting; see [docs/photo-sites.md](photo-sites.md).
 
 ## Fixed-width typeface
 
@@ -122,7 +122,7 @@ For gear, outdoor, inventory, or field-manual artifacts, `Tiempos Text + Proxima
 
 ## Asset handling
 
-Keep the brand font files under `assets/typefaces/`, but never commit them. The sans-serif (`assets/typefaces/sansserif/`) and serif (`assets/typefaces/serif/`) files are licensed to Nothing LLC and Howblue Ltd, and this repository is public, so `.gitignore` excludes those folders. A local checkout holds the files in place, and other repositories copy them from there (the photo sites do this with `scripts/sync-fonts.sh`; see [docs/photo-sites.md](photo-sites.md#fonts)). A new machine gets them from the license holder's copy, not from git.
+Keep the brand font files under `assets/typefaces/`, but never commit them. The sans-serif (`assets/typefaces/sansserif/`) and serif (`assets/typefaces/serif/`) files are licensed to Nothing LLC and Howblue Ltd and may be used for the license holder's personal work as well, but this repository is public, so `.gitignore` excludes those folders. A local checkout holds the files in place, and other repositories copy them from there (the photo sites do this with `scripts/sync-fonts.sh`; see [docs/photo-sites.md](photo-sites.md#fonts)). A new machine gets them from the license holder's copy, not from git.
 
 Commit open-licensed fonts (SIL Open Font License) with their license file, as with `assets/typefaces/monospace/`.
 

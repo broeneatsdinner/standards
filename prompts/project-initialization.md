@@ -277,7 +277,7 @@ Apply these standards in order when relevant:
 9. Directory structures: `directory_structures/`
 10. README and Pages guidance when repository documentation or GitHub Pages is in scope: `docs/readme-guidelines.md`, `docs/github-pages-guidelines.md`, `docs/wiki-policy.md`, `docs/documentation-templates.md`, `docs/documentation-writing-style.md`, and `docs/ai-agent-instructions.md`. When adding or generating Pages, also load `prompts/add-github-pages.md`.
 11. Personality layer when user-facing text, errors, prompts, notifications, status messages, or input handling are in scope: `docs/personality-layer.md`, plus the repository's own `personality/` directory when one exists
-12. Repository backups when a repository has no remote, a new repository is created without one, a remote must not hold a repository's contents, or backup, restore, or uncommitted-work coverage is in scope: `docs/git-repository-backups.md`
+12. Repository backups when a repository has no remote, a new repository is created without one, a remote must not hold a repository's contents, a repository with a remote keeps git-ignored content worth keeping, or backup, restore, or uncommitted-work coverage is in scope: `docs/git-repository-backups.md`
 13. Photo sites when building, changing, or publishing a project photo site, or its typography: `docs/photo-sites.md`, `docs/nothing-sans.md`, and the starter kit in `directory_structures/photo-site/`
 14. AI-facing universal guidance: `prompts/universal.md`
 15. LLM conversation preservation or reading PDFs: `docs/chat-archives.md` and `docs/typography.md`; use `prompts/archive-chat.md` when the archive workflow is requested
@@ -300,6 +300,7 @@ Examples:
 - Load `repository-opsec-*` prompts when preparing, auditing, remediating, or publishing public repositories, public screenshots, logs, configs, media, or portfolio artifacts.
 - Load `filename-*` prompts when auditing, normalizing, or remediating filenames.
 - Load `script-*` prompts when initiating, auditing, or remediating script standards workflows.
+- Load `new-repository.md` when setting up a new repository.
 - Load `hitl-review-packet.md` when preparing clipboard-based human-in-the-loop review packets after file changes.
 - Load `transcript-handoff.md` when preparing lightweight transcript handoffs for routine iterative review.
 

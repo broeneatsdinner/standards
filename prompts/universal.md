@@ -24,7 +24,7 @@ Apply the standards in this repo when helping with:
 - commit messages
 - terminal UI elements
 - reusable shell libraries
-- encrypted backups of repositories without a remote (`docs/git-repository-backups.md`)
+- encrypted backups of repositories without a remote, or whose remote does not hold everything worth keeping (`docs/git-repository-backups.md`)
 
 ## Core instructions
 
@@ -42,6 +42,10 @@ Follow these principles:
 - make repository structure predictable
 - avoid cleverness when clarity is better
 - write code that future operators can understand quickly
+
+## New repositories
+
+When the operator asks to set up, start, or create a new repository, in any wording, follow `prompts/new-repository.md`. It covers the checks, the questions to ask, the scaffold, and where authority stops.
 
 ## Coding session wrap-up
 

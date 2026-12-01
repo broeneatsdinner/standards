@@ -12,10 +12,13 @@ This standard covers those repositories. It is written for a single operator on 
 
 ## When a repository needs this
 
-A repository needs an encrypted backup when either is true:
+A repository needs an encrypted backup when any of these is true:
 
 - it has no remote
 - it has a remote that must not hold its contents, such as a shared or public host
+- it has a remote, but keeps git-ignored content worth keeping, such as a `private/` folder, a local database, or personal data that must never be pushed
+
+The third case is the easiest to miss. The remote looks like a backup, but it holds only what was committed; the ignored files exist in one place, exactly like a repository with no remote. The [files archive](#the-files-archive-everything-else) is what covers them.
 
 Find candidates with [drydock](https://github.com/yetidevworks/drydock). In the dashboard, sort by visibility (`s` until the sort reads visibility, `S` to reverse it): every repository with no remote lands in one block, separate from private and public ones, with its uncommitted changes in the same row. Those are the first candidates. The same list, as a table:
 
@@ -24,6 +27,14 @@ drydock list --no-remote
 ```
 
 drydock only sees repositories under the roots in its config, so the search is as complete as those roots. For the second case, a remote that should not hold the contents, turn on drydock's visibility check (`visibility.enabled = true`) and review `drydock list --public` for anything that should never have been pushed there.
+
+drydock cannot see the third case: a repository with a remote and valuable ignored files looks the same as one with only caches. List what each repository ignores, leaving out what the [exclusions](#exclusions) already drop, and decide for each one whether anything left is worth keeping:
+
+```text
+git -C <repo> ls-files -o -i --exclude-standard --directory
+```
+
+Better still, decide when the repository is created: a new repository that will keep ignored content goes on the list from its first day.
 
 Before adding a repository, read its `AGENTS.md` or README for rules about where its contents may go. An encrypted copy is still a copy. If the repository forbids off-machine copies, record an explicit exception in that repository before backing it up.
 
@@ -43,7 +54,7 @@ comm -23 /tmp/remoteless /tmp/listed     # remote-less but not backed up
 comm -13 /tmp/remoteless /tmp/listed     # backed up but now has a remote
 ```
 
-The second list is not necessarily wrong. A repository that gained a remote may still need encrypted backups if the remote must not hold everything. Decide, and record the decision next to the entry.
+The second list is not necessarily wrong. A repository that gained a remote may still need encrypted backups if the remote must not hold everything, or if it keeps ignored content worth keeping. Decide, and record the decision next to the entry.
 
 ## What a backup contains
 

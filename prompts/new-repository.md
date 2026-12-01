@@ -143,10 +143,10 @@ When the repository will have output people read, either add `personality/` from
 1. `git init -b main`.
 2. First commit, following `docs/commit-standards.md`: subject `Initialize <name> repository`, with a short body saying what the scaffold contains and what it does not yet.
 3. Remote, as chosen:
-    - Private or public on GitHub: `gh repo create <name> --private|--public --source . --remote origin --push --description "<purpose>"`. For public, the OPSEC review comes first and the operator approves the push.
+    - Private or public on GitHub: `gh repo create <name> --private|--public --source . --remote origin --description "<purpose>"`, then check the remote uses SSH before the first push. `gh` writes the remote in its configured git protocol, which can be HTTPS. If `git remote get-url origin` does not start with `git@github.com:`, run `git remote set-url origin git@github.com:<owner>/<name>.git`. Then `git push -u origin main`. Pushes go over SSH because an HTTPS remote needs a stored login: without one, a push from an agent or script fails when git asks for a username. For public, the OPSEC review comes first and the operator approves the push.
     - None: the repository goes on the operator's backup list (`docs/git-repository-backups.md`).
 4. Backups. Add the repository to the backup list when it has no remote, or when it has one but keeps git-ignored content worth keeping (the answer to question 5). The backup job's files archive includes ignored files, which is the part the remote never sees. When the list lives outside the repository and the operator has not named it, show the line to add instead of writing it.
-5. Verify: the remote's visibility as reported by the host, the branch tracking its upstream, the backup list entry when one applies, and a clean `git status`.
+5. Verify: the remote's visibility as reported by the host, the remote URL in SSH form (`git@github.com:<owner>/<name>.git` on GitHub), the branch tracking its upstream, the backup list entry when one applies, and a clean `git status`.
 
 ## Step 6: Report
 

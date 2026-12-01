@@ -183,11 +183,12 @@ cache_file="$target_dir/generated.cache"
 printf '%s\n' "Target: $target_dir"
 printf '%s\n' "Cache file: $cache_file"
 
-# Remove generated cache files only after the operator has chosen apply mode.
+# Move the cache file to the Trash only after the operator has chosen apply
+# mode (see "Removing files").
 if "$dry_run"; then
-	printf '%s\n' "Dry run: would remove $cache_file."
+	printf '%s\n' "Dry run: would move $cache_file to the Trash."
 else
-	rm -f -- "$cache_file"
+	trashfile --quiet "$cache_file"
 fi
 ```
 
@@ -207,6 +208,45 @@ Commands and patterns that require extra review or guardrails:
 - service restarts or stops
 - firewall or network configuration changes
 - package install or remove operations
+
+## Removing files
+
+Remove files by moving them to the Trash, not by deleting them. A file in the
+Trash can be restored; a file passed to `rm` cannot.
+
+Use `trashfile`, the operator's helper command for this. It moves each path to
+the Trash through the macOS `/usr/bin/trash` command, reports each one, and
+stops on errors:
+
+```bash
+trashfile "first file.jpg" "some folder"
+```
+
+If `trashfile` is not on the `PATH` (`command -v trashfile`), fall back to
+`/usr/bin/trash` on macOS, or the desktop's trash command elsewhere (for
+example `gio trash`).
+
+AI agents and assistants running commands:
+
+- Never use `rm`, `rm -rf`, `find -delete`, `unlink`, or `git clean` to get
+  rid of files, scratch and temporary files included. Use `trashfile`.
+- Write every target path out in full on the command line. Do not hide
+  targets in variables, arrays, globs, or loops, so the operator, and any
+  command review, can see exactly what is being removed.
+- When moving files and removing the originals, copy first, check the copies,
+  then trash the originals in a separate command.
+- Never empty the Trash as part of a task. That is the operator's decision.
+- Secret material is the exception: a decrypted key or credential file must
+  not go to the Trash, which keeps a readable copy. Stop and ask the operator.
+
+Scripts:
+
+- A script that removes the operator's files moves them to the Trash with
+  `trashfile` (`trashfile --quiet` keeps its output to errors), falling back
+  to `/usr/bin/trash` when `trashfile` is not installed.
+- A script may delete a temporary directory it created itself with `mktemp`,
+  in an exit trap, and must delete outright any secret material it decrypted.
+  Everything else goes to the Trash.
 
 ## Output
 

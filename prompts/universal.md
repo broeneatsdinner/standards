@@ -39,6 +39,7 @@ Follow these principles:
 - keep shell output clear and operational
 - prefer safe defaults
 - use dry-run behavior for destructive file operations when practical
+- remove files by moving them to the Trash with `trashfile`, never with `rm` (see "Removing files" in `docs/shell-style.md`)
 - make repository structure predictable
 - avoid cleverness when clarity is better
 - write code that future operators can understand quickly

@@ -76,8 +76,15 @@ The middle header line is the source of truth. The top and bottom border lines
 must be generated from the measured character length of the middle line, not
 estimated visually.
 
-The middle line should use the script filename exactly as it appears on disk,
-including the extension when one exists.
+The middle line has six parts, in this order:
+
+1. `# ` (a hash and one space)
+2. `--` (two dashes)
+3. four spaces
+4. the script filename exactly as it appears on disk, including the
+   extension when one exists
+5. four spaces
+6. `--` (two dashes)
 
 Pattern:
 
@@ -143,10 +150,12 @@ Therefore the correct header is:
 # -------------------
 ```
 
-A Bash-safe way to generate the border from the middle line:
+A Bash-safe way to build the middle line from the filename and generate the
+borders from it:
 
 ```bash
-middle="# --    aliases    --"
+name="aliases"
+middle="# --    ${name}    --"
 dash_count=$((${#middle} - 2))
 border="# $(printf '%*s' "$dash_count" '' | tr ' ' '-')"
 
@@ -272,6 +281,8 @@ boundary it owns, and any platform assumptions or side effects that matter.
 - Make graphical headers precise.
 - Use the exact filename in the graphical header, including extension when one
   exists.
+- Build the middle line as `# `, two dashes, four spaces, the filename, four
+  spaces, and two dashes.
 - Generate top and bottom graphical-header borders from the measured length of
   the middle line.
 - Make the total character length of the top and bottom border lines exactly

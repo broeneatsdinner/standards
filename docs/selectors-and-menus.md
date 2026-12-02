@@ -90,13 +90,44 @@ Shared selector behavior should live in clearly named helper files:
 ```text
 shell/selector-interactive.sh
 shell/selector-numbered.sh
+python/selector_multi.py
 ```
 
 Use `shell/selector-interactive.sh` for richer arrow-key and keyboard-navigation
 menus. Use `shell/selector-numbered.sh` for simpler numbered-choice prompts.
+Both choose one item.
 
-Project-specific scripts should source the appropriate shared selector library
-instead of reimplementing menu behavior repeatedly.
+Use `python/selector_multi.py` when the operator marks several items, in Python
+programs that draw with curses. It has two layers:
+
+- `select_many()` is a ready-made full-screen picker with an optional
+  confirmation step. It returns the chosen row indexes, or `None` when the
+  operator quits.
+- `MultiSelect` holds the cursor, marks, filter, and scroll position and
+  handles the keys, but draws nothing. Programs that draw their own screens,
+  or have keys of their own, use it directly.
+
+Project-specific scripts should source or import the appropriate shared
+selector library instead of reimplementing menu behavior repeatedly. Consumer
+repositories vendor these files with `bin/sync-standards`
+(`docs/standards-sync.md`).
+
+## Multi-select controls
+
+Multi-select lists add these keys to the standard controls:
+
+```text
+Space           mark or unmark the current item
+a               mark or unmark every item shown
+/               filter by typed text; Enter or Esc ends typing
+Enter           act on the marked items, or the current item if none are marked
+Page Up / Down  move a page
+g / G           move to the top or bottom
+Esc             clear the filter first, then quit
+```
+
+Marks survive filtering. When the action modifies anything, confirm it first,
+and say how many marked items the filter is hiding.
 
 ## Return values
 

@@ -194,6 +194,7 @@ standards/
 ├── docs/
 ├── prompts/
 ├── shell/
+├── python/
 ├── directory_structures/
 ├── pages/
 ├── examples/
@@ -217,6 +218,10 @@ shell/
     reusable implementation components, helpers, loaders, colors, headers,
     terminal text helpers, interactive and numbered selectors, and text effects
 
+python/
+    reusable Python modules for terminal programs, such as the curses
+    multi-select list
+
 directory_structures/
     starting structures, project skeletons, and reusable filesystem layouts
 
@@ -231,7 +236,7 @@ assets/
     references, typography fixtures, and other supporting media
 ```
 
-The `docs/` directory is the canonical authority for written standards. The `prompts/` directory should point AI tools at those standards and explain how to apply them. The `shell/` directory contains reusable implementation pieces. The `directory_structures/` directory contains example or starter filesystem layouts that can be copied, adapted, or used as references.
+The `docs/` directory is the canonical authority for written standards. The `prompts/` directory should point AI tools at those standards and explain how to apply them. The `shell/` and `python/` directories contain reusable implementation pieces. The `directory_structures/` directory contains example or starter filesystem layouts that can be copied, adapted, or used as references.
 
 `assets/typography/` contains reusable chat and document rendering fixtures for Markdown-to-HTML/PDF workflows, and reference pieces for the poster register.
 
@@ -251,6 +256,9 @@ prompts/
 
 shell/
     initial reusable shell component stubs
+
+python/
+    the curses multi-select list
 
 directory_structures/
     starter structures and reusable layouts for common project types

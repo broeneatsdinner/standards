@@ -51,9 +51,11 @@ def is_interactive():
 class MultiSelect:
 	"""Selection state for a list of rows, driven by handle_key().
 
-	rows is a list of strings; the filter matches them case-insensitively.
-	Indexes returned by visible(), current(), marked and chosen() refer to
-	positions in rows.
+	rows is a list of strings; the filter matches them case-insensitively
+	(casefold). Indexes returned by visible(), current(), marked and chosen()
+	refer to positions in rows. A program may assign new rows at any time;
+	clear marked when the new rows are a different list, since marks are
+	indexes.
 	"""
 
 	def __init__(self, rows):
@@ -66,8 +68,8 @@ class MultiSelect:
 
 	def visible(self):
 		"""Indexes of the rows that match the filter, in order."""
-		query = self.query.lower()
-		return [index for index, row in enumerate(self.rows) if query in row.lower()]
+		query = self.query.casefold()
+		return [index for index, row in enumerate(self.rows) if query in row.casefold()]
 
 	def current(self):
 		"""Index of the row under the cursor, or None when no row is shown."""

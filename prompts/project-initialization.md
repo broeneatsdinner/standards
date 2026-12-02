@@ -300,7 +300,7 @@ Examples:
 - Load `repository-opsec-*` prompts when preparing, auditing, remediating, or publishing public repositories, public screenshots, logs, configs, media, or portfolio artifacts.
 - Load `filename-*` prompts when auditing, normalizing, or remediating filenames.
 - Load `script-*` prompts when initiating, auditing, or remediating script standards workflows.
-- Load `new-repository.md` when setting up a new repository.
+- Load `new-repository.md` when setting up a new repository or moving a tool into its own repository.
 - Load `hitl-review-packet.md` when preparing clipboard-based human-in-the-loop review packets after file changes.
 - Load `transcript-handoff.md` when preparing lightweight transcript handoffs for routine iterative review.
 

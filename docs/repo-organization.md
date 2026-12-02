@@ -69,6 +69,25 @@ Private repositories can be more operational, but they should still be navigable
 
 Future me is also a user.
 
+## When a tool gets its own repository
+
+Small tools often start inside a collection repository: a folder of helper scripts, dotfiles, or experiments. That is the right place for a single script that one table row in the collection's README can describe.
+
+Move a tool into its own repository when any of these is true:
+
+- It has tests of its own, or needs them.
+- It has more than one source file working together, such as an entrypoint and an engine.
+- It carries files only it uses: vendored standards files, a sync manifest, fixtures, or other dependencies.
+- It needs rules of its own for AI agents, such as data that must never be read or commands that must never run against real data.
+- Its documentation has outgrown a row in the collection's index: usage, behavior on failure, exit statuses, maintenance notes.
+- The collection's location does not suit it, for example a synced folder where its build or cache byproducts cause trouble.
+
+Keep it in the collection when it is one file, has no tests, and needs nothing the collection does not already provide.
+
+Rule of thumb: if a tool needs its own tests or its own rules, it needs its own repository.
+
+To move it, follow "Moving an existing tool" in `prompts/new-repository.md`. It carries the tool's history across, repoints everything that calls the tool, and leaves a note where the tool used to be.
+
 ## README standards
 
 A README should usually include:

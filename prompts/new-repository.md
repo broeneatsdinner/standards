@@ -4,6 +4,8 @@ Use this workflow when the operator asks to set up, start, create, or initialize
 
 The operator should be able to say only that. This prompt supplies the rest: what to check, what to ask, what to build, and where authority stops.
 
+When the repository is for a tool that already lives in another repository ("move X into its own repo"), follow the same steps with the changes in "Moving an existing tool" at the end. `docs/repo-organization.md` says when a tool should move.
+
 ## Invocation instructions
 
 From the directory that will become the repository:
@@ -50,6 +52,8 @@ It does not authorize:
 - moving, renaming, or deleting source material outside the repository
 - installing scheduled jobs, deploying Pages, or writing to other repositories
 - writing to the standards repository, even when the new repository reveals a gap; propose the change instead
+
+Moving an existing tool adds one authority, and only after the operator agreed to the tidy-up in their answers: removing the tool from the repository it came from and repointing what calls it (command links, shell functions, aliases), as separate commits in those repositories. Removed files go to the Trash before git records the removal.
 
 ## Step 1: Discovery
 
@@ -159,3 +163,41 @@ Tell the operator, briefly:
 - any gap in the standards the repository exposed, as a proposal
 
 Then stop. Do not start the first milestone in the same turn unless the operator asked for it.
+
+## Moving an existing tool
+
+Use these changes to the steps above when the new repository is for a tool that already lives in another repository, usually a collection of scripts. The goal: the tool arrives with its history, everything that called it still works, and the old location says where it went.
+
+### Discovery additions
+
+1. List the tool's commits and every path it has had. In the source repository, `git log --name-status -- <tool path>` shows its commits, and `git log --all --name-status -- '*<name>*'` finds earlier names and locations. Each old path must be kept in the filter below. (`git log --follow` follows renames, but only for a single file.)
+2. List files that exist only for the tool, outside its own folder: vendored standards files, a `.standards-sync` manifest and `bin/sync-standards` shim, fixtures, ignore rules. They move with it unless something else in the source repository uses them.
+3. List everything that calls the tool: links in the operator's command directory, shell functions and aliases, other scripts, scheduled jobs, and documentation that names its path.
+4. Check that `git filter-repo` runs. A Homebrew install can break when the Python it was built for is removed; running the script with the current interpreter works (`python3 "$(command -v git-filter-repo)" ...`), and reinstalling the package fixes the command.
+
+### Question additions
+
+- **History.** Default: carry it across, so the new repository starts with the tool's own commits and dates. Commit hashes change; the source repository keeps its copy.
+- **What stays behind.** Default: a short README in the tool's old folder saying where it moved. Use a compatibility launcher instead, a small script that runs the tool from its new location, when aliases, scripts, or jobs still call the old path.
+- **Tidy-up.** Default: yes. Remove the tool and its files from the source repository and repoint its callers. This is the extra authority described above.
+- **Tests.** If the tool has none, default: add them in a separate commit after the import.
+
+### Steps instead of `git init`
+
+1. Clone the source repository into the target directory and filter it to the tool's paths, moving its folder to the top level:
+
+    ```text
+    git clone --no-local <source-repo> <target>
+    cd <target>
+    git filter-repo --path <tool-dir>/ --path <other-file> --path-rename <tool-dir>/:
+    ```
+
+    `git filter-repo` refuses to run on anything but a fresh clone, and removes the `origin` remote so nothing is pushed back to the source by accident.
+
+2. Check `git log` holds only the tool's commits, and the file list only its files.
+3. Commit the scaffold from Step 3 on top, as `Adapt <name> for standalone repository`: `AGENTS.md`, `CLAUDE.md`, `.gitignore`, a README that says where the tool came from, and fixes for anything that assumed the old location (paths to vendored files, documentation naming the source repository).
+4. Add tests, when agreed, in their own commit.
+5. Create the remote and push, as in Step 5.
+6. Repoint the callers found in discovery, and run the tool end to end from its new location, on test data, before touching the old copy.
+7. In the source repository, move the tool's files to the Trash, leave the note or launcher, remove the files that existed only for the tool, and update its index. Commit as `Move <name> to its own repository`.
+8. Report as in Step 6, adding the commits made in other repositories and the callers that were repointed.

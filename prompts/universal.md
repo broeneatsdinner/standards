@@ -46,7 +46,7 @@ Follow these principles:
 
 ## New repositories
 
-When the operator asks to set up, start, or create a new repository, in any wording, follow `prompts/new-repository.md`. It covers the checks, the questions to ask, the scaffold, and where authority stops.
+When the operator asks to set up, start, or create a new repository, or to move a tool into its own repository, in any wording, follow `prompts/new-repository.md`. It covers the checks, the questions to ask, the scaffold, and where authority stops. `docs/repo-organization.md` says when a tool should move.
 
 ## Coding session wrap-up
 

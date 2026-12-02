@@ -29,6 +29,8 @@ Documentation exists to explain what the tool does, how to use it, how it is org
 
 A Tool Repository should make entrypoints, dependencies, configuration, tests, generated output, and examples easy to identify.
 
+A tool that starts inside a collection of scripts moves into a Tool Repository of its own when it meets the criteria in "When a tool gets its own repository" in `docs/repo-organization.md`.
+
 ## Standards Repository
 
 A Standards Repository defines conventions, philosophy, reusable patterns, and operational rules.

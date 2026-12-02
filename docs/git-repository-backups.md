@@ -173,6 +173,16 @@ When the format changes and a kind of backup is no longer written, rotate its li
 
 Files archives grow with what lives outside git. A large file there, such as a recording in a `private/` folder, is uploaded again whenever the repository changes, though only the newest copy is kept. Watch the archive sizes in the log; a repository that gains gigabytes of media may need its media split into an archive of its own.
 
+### Large files
+
+A better split is by file. Take each file above a size threshold (100 MB is a reasonable default) out of the files archive and encrypt it on its own, named by its content and the key: `<repo>-large-<blob>-<key>.age`, where `<blob>` is the file's git blob id and `<key>` a short hash of the recipients file. A name already on the local list is not uploaded again, so the file goes up once and stays until its content or the key changes; renaming or moving it uploads nothing, and a new key gives new names. The files archive lists each large file it leaves out (mode, blob id, size, backup file name, then the path), so it still describes the whole folder.
+
+- Upload the large files before the archive that lists them. If one fails, write no archive and keep the old fingerprint, so the next run retries; files already uploaded are skipped then.
+- Rotate large files by that list, not by date: keep exactly those the newest archive names, delete the rest. Record the names when the archive is written. With no record (local state lost), delete nothing until the next archive is written.
+- On restore, decrypt each listed file to its path and check it with `git hash-object --no-filters` against the blob id.
+
+The throwaway snapshot the files archive is built from does not need compressing (`git -c core.compression=0 ... add`); the archive is compressed when written. This matters for large files, which are snapshotted on every run to tell whether anything changed.
+
 ## Scheduling on macOS
 
 Run the job nightly with a per-user `launchd` agent (`~/Library/LaunchAgents/<label>.plist`, `StartCalendarInterval`). If the machine is asleep at the scheduled time, `launchd` runs the job on wake. If it is shut down, that night is skipped.
@@ -256,6 +266,7 @@ Point the job at throwaway destination, state, and list paths, run it, restore e
 - a repository that becomes clean, which must get an empty files archive
 - a nested repository with no commits, which must be logged without failing its parent
 - a key change that re-encrypts everything
+- large files (with a low threshold): uploaded once, not re-sent after a small change or a rename, rotated out when deleted, a failed upload writing no archive, and lost state deleting nothing
 - rotation that deletes every older backup of each kind, keeps the newest of an unchanged repository however old, and deletes all of a kind no longer written
 - a failing repository, which must produce a failure count, a notification, and a non-zero status
 

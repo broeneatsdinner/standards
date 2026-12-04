@@ -155,6 +155,23 @@ README.md explains purpose and usage, but docs/example.md links to a file that i
 Recommended remediation: add the missing file or remove the link after approval.
 ```
 
+### Site compromise audits
+
+Site compromise audits review web servers and site archives for injected code and web shells.
+
+They inventory every external host the pages load, grep for payload shapes, decode what they find without running it, check whether it is served, and build a timeline of when it was written.
+
+A site compromise audit may recommend a cleanup, taking a folder offline, or keeping a dormant finding for study.
+
+It does not change the server or the archive by default. The method and the cleanup procedure are in [Site Compromise Audit](site-compromise-audit.md).
+
+Example finding:
+
+```text
+81 index pages carry a hidden 1x1 iframe to an unfamiliar host, written within 12 minutes in 2009.
+Recommended remediation: archive and tag the as-found files, then strip the iframe after approval.
+```
+
 ### Future AI governance workflows
 
 AI governance audits review assistant authority, prompt scope, workflow boundaries, and human approval points.

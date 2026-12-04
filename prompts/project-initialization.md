@@ -282,6 +282,7 @@ Apply these standards in order when relevant:
 14. AI-facing universal guidance: `prompts/universal.md`
 15. LLM conversation preservation or reading PDFs: `docs/chat-archives.md` and `docs/typography.md`; use `prompts/archive-chat.md` when the archive workflow is requested
 16. Publication, audit, and OPSEC guidance when preparing public repositories or public artifacts
+17. Site compromise audits when archiving, reviving, or taking over a website or web server, or when injected code or a web shell is suspected: `docs/site-compromise-audit.md`
 
 When standards overlap, prefer the most specific applicable document. For general source-code style, use `docs/code-style.md` as the canonical authority.
 

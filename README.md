@@ -52,6 +52,7 @@ The goal is eliminating ambiguity.
 - shell prompt standards
 - AI prompt guidance for applying these standards
 - repository audit and refactor guidance
+- [site compromise audits: finding and cleaning injected code and web shells](docs/site-compromise-audit.md)
 - repository taxonomy
 - README and GitHub Pages documentation standards
 - media asset publication workflow
@@ -132,6 +133,7 @@ For concrete examples of the operating architecture, see:
 - [docs/github-pages-guidelines.md](docs/github-pages-guidelines.md)
 - [docs/documentation-writing-style.md](docs/documentation-writing-style.md)
 - [docs/personality-layer.md](docs/personality-layer.md)
+- [docs/site-compromise-audit.md](docs/site-compromise-audit.md)
 - [pages/README.md](pages/README.md)
 - [opsec-as-systems-thinking.md](opsec-as-systems-thinking.md)
 - [prompts/repository-opsec-02-audit.md](prompts/repository-opsec-02-audit.md)

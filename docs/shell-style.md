@@ -244,9 +244,11 @@ Scripts:
 - A script that removes the operator's files moves them to the Trash with
   `trashfile` (`trashfile --quiet` keeps its output to errors), falling back
   to `/usr/bin/trash` when `trashfile` is not installed.
-- A script may delete a temporary directory it created itself with `mktemp`,
-  in an exit trap, and must delete outright any secret material it decrypted.
-  Everything else goes to the Trash.
+- A script may delete outright its own temporary and runtime files under
+  `/tmp` or `$TMPDIR`: a directory it created with `mktemp`, or state files
+  it keeps under fixed names there (PID files, locks, markers). It must
+  delete outright any secret material it decrypted. Everything else goes to
+  the Trash.
 
 ## Output
 

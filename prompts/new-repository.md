@@ -105,7 +105,7 @@ Follow `docs/readme-guidelines.md`: name and one-sentence description, purpose, 
 
 - **Start here.** Point at `docs/design.md` and say to keep it current in the same change as any decision.
 - **Project in one paragraph.** What it is, what the source of truth is, what is generated.
-- **Ground rules.** What must never be committed, what must never be sent to outside services, what outside systems need the operator's OK before a write, which data is inferred versus stated, and the stack.
+- **Ground rules.** What must never be committed, what must never be sent to outside services, what outside systems need the operator's OK before a write, which data is inferred versus stated, and the stack. If the repository will keep evidence or records drawn from it, point to `docs/evidence-and-records.md`.
 - **Standards.** Point at the standards repository and name the few rules most likely to be missed.
 
 `CLAUDE.md` contains one line, `@AGENTS.md`, so Claude Code loads the same instructions. Do not maintain two copies.

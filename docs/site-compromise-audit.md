@@ -23,7 +23,7 @@ This is an operational audit in the sense of `docs/operational-audits.md`: repor
 - **Never run a payload.** Decode with Python (`bytes.fromhex`, `base64.b64decode`, `urllib.parse.unquote`), never with a browser, `node` or `eval`. A web shell is checked for reachability with a plain GET and no parameters, never by posting to it.
 - **Defang every URL** you write down: `hxxp://`, `hxxps://`. Notes get pasted, previewed and indexed.
 - **Respect hidden paths.** If the operator keeps folders that must never be named (in this setup, by SHA-256 of the name), filter scan output through that list and report hidden matches as counts. Triage them by content hash against known files, not by name.
-- **Keep the evidence.** Archive the as-found files before any cleanup, and tag that state.
+- **Keep the evidence.** Archive the as-found files before any cleanup, and tag that state. [Evidence and records](evidence-and-records.md) has the general rules.
 
 ## The method
 

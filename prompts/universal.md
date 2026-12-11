@@ -25,6 +25,7 @@ Apply the standards in this repo when helping with:
 - terminal UI elements
 - reusable shell libraries
 - encrypted backups of repositories without a remote, or whose remote does not hold everything worth keeping (`docs/git-repository-backups.md`)
+- evidence, and records of facts drawn from it (`docs/evidence-and-records.md`)
 
 ## Core instructions
 

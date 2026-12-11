@@ -4,6 +4,8 @@ An exported conversation has two different jobs: preserve what was said and make
 
 This standard applies to LLM conversations supplied as Markdown or obtained from a provider export. It does not grant access to another account, authorize publication, or establish that an assistant's claims about completed actions are true.
 
+[Evidence and records](evidence-and-records.md) has the general rules for source material; this page adds the ones specific to conversations.
+
 ## Archive the source first
 
 1. Identify the conversation and the intended archive repository. Personal material belongs in an appropriate private archive, not in this public standards repository.

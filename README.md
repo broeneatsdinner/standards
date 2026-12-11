@@ -44,6 +44,7 @@ The goal is eliminating ambiguity.
 - color definitions and palette pairings
 - typography and PDF-oriented output standards
 - [LLM chat preservation and reading PDFs](docs/chat-archives.md)
+- [evidence and records: keeping sources apart from conclusions, and saying how a fact is known](docs/evidence-and-records.md)
 - commit message standards
 - [coding session wrap-up and drydock reminders](docs/session-wrap-up.md)
 - filesystem and project-structure standards

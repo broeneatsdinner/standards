@@ -55,7 +55,8 @@ class MultiSelect:
 	(casefold). Indexes returned by visible(), current(), marked and chosen()
 	refer to positions in rows. A program may assign new rows at any time;
 	clear marked when the new rows are a different list, since marks are
-	indexes.
+	indexes. To sort the same rows, use reorder(), which keeps marks and the
+	cursor on their rows.
 	"""
 
 	def __init__(self, rows):
@@ -90,6 +91,23 @@ class MultiSelect:
 		"""How many marked rows the filter is hiding."""
 		shown = set(self.visible())
 		return len([index for index in self.marked if index not in shown])
+
+	def reorder(self, order):
+		"""Put the rows in a new order.
+
+		order lists every current row index once, in the new order. Marks
+		and the row under the cursor follow their rows, so a program can
+		sort without losing the operator's place.
+		"""
+		order = list(order)
+		if sorted(order) != list(range(len(self.rows))):
+			raise ValueError("reorder() needs each row index exactly once.")
+		current = self.current()
+		position = {old: new for new, old in enumerate(order)}
+		self.rows = [self.rows[old] for old in order]
+		self.marked = {position[old] for old in self.marked}
+		if current is not None:
+			self.cursor = self.visible().index(position[current])
 
 	def handle_key(self, key, page=10):
 		"""Apply one key from curses get_wch().

@@ -106,6 +106,8 @@ programs that draw with curses. It has two layers:
 - `MultiSelect` holds the cursor, marks, filter, and scroll position and
   handles the keys, but draws nothing. Programs that draw their own screens,
   or have keys of their own, use it directly.
+- `MultiSelect.reorder()` sorts the rows in place; marks and the cursor stay
+  on their rows.
 
 Project-specific scripts should source or import the appropriate shared
 selector library instead of reimplementing menu behavior repeatedly. Consumer

@@ -187,6 +187,44 @@ tmp/
 
 Generated files should usually be ignored unless they are meaningful artifacts.
 
+## Ignore rules
+
+`.gitignore` patterns that keep data out of a repository (third-party files, proprietary formats, private records) are safety rules. Write them narrowly and test them, because a pattern can fail in two directions: it can let a forbidden file through, or it can silently hide a source file that should have been committed.
+
+### Case sensitivity depends on the filesystem and on git's configuration
+
+Whether `VOL.*` matches `vol.ts` is not a property of the pattern alone:
+
+- When git creates or clones a repository, it probes the filesystem. On a case-insensitive filesystem it sets `core.ignorecase = true` in the repository's config; on a case-sensitive one it leaves it `false`.
+- With `core.ignorecase = true`, git matches ignore patterns without regard to case. With `false`, matching is exact.
+- The default APFS volume on macOS is case-insensitive, so repositories created there usually get `true`. APFS can also be formatted case-sensitive, most Linux filesystems are case-sensitive, and NTFS on Windows is usually case-insensitive. The setting lives in each repository's config, so clones of the same repository can behave differently on different machines.
+
+Check the setting with `git config core.ignorecase`. Write patterns that behave correctly under both values.
+
+### Broad data patterns hide source files
+
+A pattern written for a data file can match a source file named after it. For example, a game format stores resources in files named `VOL.0`, `VOL.1`, and so on. The pattern `VOL.*` blocks them, but with `core.ignorecase = true` it also matches `vol.ts`, `vol.test.ts`, and any other file named `vol.<anything>`. The source file is never staged, `git status` shows nothing wrong, and the gap is found only when a clone elsewhere fails to build.
+
+Pin data patterns to what the data actually looks like:
+
+- Match the real name shape: `VOL.[0-9]*`, not `VOL.*`.
+- Use exact names where the data has fixed names: `WORDS.TOK`, `RESOURCE.MAP`.
+- Prefer ignoring a whole data directory (`private/`) over many filename patterns, and keep filename patterns as a backstop for data that strays outside it.
+- When a pattern must stay broad, say in a comment what else it matches.
+
+### Test both directions with git check-ignore
+
+`git check-ignore` reports which paths are ignored. With `--no-index` it tests the patterns even for paths that are already tracked, paths need not exist, and `-v` names the rule that matched:
+
+```text
+git check-ignore --no-index -v VOL.0 VOL.12 WORDS.TOK private/x
+git check-ignore --no-index src/vol.ts src/resource.ts tests/vol.test.ts
+```
+
+The first command must list every path. The second must print nothing (exit status 1). Test the names the data format really uses, and the source names the project is likely to use, especially names taken from the data format. To see how the rules behave under the other case setting, add `-c core.ignorecase=false` or `-c core.ignorecase=true` after `git`.
+
+Run these checks when the ignore rules are written or changed, and before the first commit of a repository that must never hold certain data.
+
 ## Rule of thumb
 
 A repository should answer the first question immediately:

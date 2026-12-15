@@ -112,7 +112,7 @@ Follow `docs/readme-guidelines.md`: name and one-sentence description, purpose, 
 
 ### .gitignore
 
-Start from the operating system's clutter (`.DS_Store` and friends), secrets (`.env`), the stack's byproducts (virtual environments, caches, build output), and generated directories (`build/`, `output/`, `tmp/`, `logs/`). When source material must stay outside the repository, add patterns that block it from being committed by accident, with a comment saying where it belongs instead.
+Start from the operating system's clutter (`.DS_Store` and friends), secrets (`.env`), the stack's byproducts (virtual environments, caches, build output), and generated directories (`build/`, `output/`, `tmp/`, `logs/`). When source material must stay outside the repository, add patterns that block it from being committed by accident, with a comment saying where it belongs instead. Keep those patterns narrow: where git matches without regard to case, a data pattern such as `VOL.*` also hides a source file such as `vol.ts` ("Ignore rules" in `docs/repo-organization.md`).
 
 ### docs/design.md
 
@@ -140,6 +140,7 @@ When the repository will have output people read, either add `personality/` from
 
 - Parse every structured file written (TOML, JSON, YAML).
 - Check for trailing whitespace and, in scripts, the header and shebang rules.
+- When `.gitignore` blocks data that must never be committed, test it both ways with `git check-ignore --no-index`: the data names must be ignored, and likely source names must not be ("Ignore rules" in `docs/repo-organization.md`).
 - Review `git status` before the first commit: only intended files, nothing sensitive, nothing that `.gitignore` should have caught.
 
 ## Step 5: Commit and remote

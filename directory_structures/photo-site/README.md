@@ -5,7 +5,7 @@ The shared files of a photo site, as described in [docs/photo-sites.md](../../do
 ```text
 photo-site/
 ├── bin/deploy                    build, show changes, ask, upload
-├── gitignore                     copy to .gitignore
+├── gitignore                     append to the .gitignore baseline
 ├── photos/captions.csv           example captions; add photos in folders
 ├── scripts/
 │   ├── check-no-fonts.sh
@@ -24,7 +24,14 @@ photo-site/
 
 ## Start a new site
 
-1. Copy the kit into the repository root, and copy `gitignore` to `.gitignore` (or merge it into an existing one).
+1. Copy the kit into the repository root. Build `.gitignore` from the [baseline](../gitignore/README.md), the Python fragment, and the kit's `gitignore` (or merge them into an existing one), then remove the copied `gitignore`:
+
+    ```sh
+    kits=~/Documents/Git/standards/directory_structures
+    cat "$kits/gitignore/baseline.gitignore" "$kits/gitignore/python.gitignore" "$kits/photo-site/gitignore" > .gitignore
+    ~/Documents/Git/standards/bin/check-gitignore --stack python .
+    ```
+
 2. Set the per-site values:
     - `bin/deploy`: the deploy constants (`SUBDIR`, `HOST`, `WEB_ROOT`, `SITE_URL`). The values here are placeholders.
     - `scripts/site/serve.py`: `DEFAULT_PORT`, different from the other sites you run locally.

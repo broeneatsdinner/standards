@@ -212,7 +212,7 @@ docs/
 
 bin/
     executable standards tools, including install and sync helpers for
-    consumer repositories
+    consumer repositories, and the .gitignore check
 
 prompts/
     AI-facing prompt material that tells assistants how to apply the standards
@@ -243,6 +243,8 @@ The `docs/` directory is the canonical authority for written standards. The `pro
 
 `assets/typography/` contains reusable chat and document rendering fixtures for Markdown-to-HTML/PDF workflows, and reference pieces for the poster register.
 
+`directory_structures/gitignore/` holds the canonical `.gitignore` baseline and per-stack fragments. `bin/check-gitignore` tests a repository's ignore rules against them.
+
 `directory_structures/photo-site/` is the starter kit for a project photo site: a static site generated from a repository's photos and records, described in `docs/photo-sites.md`.
 
 ## Current populated areas
@@ -252,7 +254,7 @@ docs/
     core written standards
 
 bin/
-    standards installation and sync tooling
+    standards installation and sync tooling, and the .gitignore check
 
 prompts/
     AI prompt standards and publication-audit workflows

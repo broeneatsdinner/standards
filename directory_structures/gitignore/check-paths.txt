@@ -1,0 +1,57 @@
+# Paths for bin/check-gitignore.
+#
+# Each line is: set, expectation, path. The baseline set always runs; the others
+# run with --stack. "ignore" paths must be ignored, and "keep" paths must not be.
+# Paths need not exist. \r in a path stands for a carriage return.
+
+baseline ignore .DS_Store
+baseline ignore docs/.DS_Store
+baseline ignore ._photo.jpg
+baseline ignore .AppleDouble/photo.jpg
+baseline ignore .LSOverride
+baseline ignore .Spotlight-V100/store.db
+baseline ignore .Trashes/501
+baseline ignore .fseventsd/log
+baseline ignore .TemporaryItems/item
+baseline ignore Icon\r
+baseline ignore docs/Icon\r
+baseline ignore .env
+baseline ignore build/index.html
+baseline ignore output/report.pdf
+baseline ignore tmp/scratch.txt
+baseline ignore logs/run.txt
+baseline ignore private/notes.md
+
+baseline keep icons/x.svg
+baseline keep Icons
+baseline keep Icons/x.svg
+baseline keep src/Icon.tsx
+baseline keep src/env.ts
+baseline keep .env.example
+baseline keep docs/build.md
+baseline keep scripts/build.sh
+baseline keep scripts/output.py
+baseline keep src/logs.ts
+baseline keep src/private.ts
+
+python ignore __pycache__/app.cpython-313.pyc
+python ignore src/app.pyc
+python ignore .venv/bin/python
+python ignore venv/bin/python
+python ignore app.egg-info/PKG-INFO
+python ignore dist/app.whl
+python keep src/app.py
+python keep src/venv.py
+python keep src/dist.py
+python keep pyproject.toml
+
+node ignore node_modules/x/index.js
+node ignore tsconfig.tsbuildinfo
+node ignore npm-debug.log
+node ignore coverage/index.html
+node ignore dist/index.js
+node ignore .env.local
+node keep .env.example
+node keep src/coverage.ts
+node keep src/dist.ts
+node keep package-lock.json

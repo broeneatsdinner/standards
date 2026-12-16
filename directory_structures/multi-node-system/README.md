@@ -30,6 +30,16 @@ training/  synthetic or sanitized sample data
 private/   ignored quarantine area for raw local material
 ```
 
+## Ignore rules
+
+The `.gitignore` here holds only this layout's own entries, plus `private/` and `.env` as a safeguard. After copying the scaffold, put the [baseline](../gitignore/README.md) above them:
+
+```bash
+kits=~/Documents/Git/standards/directory_structures
+cat "$kits/gitignore/baseline.gitignore" "$kits/multi-node-system/.gitignore" > .gitignore
+~/Documents/Git/standards/bin/check-gitignore .
+```
+
 ## Publication boundary
 
 Do not commit live secrets, private keys, certificates, tokens, local captures, real `.env` files, or unreviewed active infrastructure configs.

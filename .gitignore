@@ -2,6 +2,27 @@
 .DS_Store
 .AppleDouble
 .LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+# Intentionally broad: AppleDouble companions are named ._<any filename>
+._*
+# Finder's custom-icon file is "Icon" plus a carriage return, and the brackets
+# hold that literal character. Never write Icon?, which also matches Icons, and
+# icons/ where git ignores case.
+Icon[]
+
+# Secrets
+.env
+
+# Generated directories. Intentionally broad: each name matches at any depth, so
+# src/build/ is ignored too. Put a leading slash on a name to match only at the
+# root.
+build/
+output/
+tmp/
+logs/
 
 # Editors
 .vscode/
@@ -12,8 +33,6 @@
 
 # Logs and temporary files
 *.log
-logs/
-tmp/
 temp/
 
 # Shell/runtime output
@@ -43,6 +62,8 @@ private/
 scratch/
 .aider*
 
+# Repository-specific: licensed material
+#
 # Licensed brand fonts: kept locally, never committed (docs/typefaces.md)
 assets/typefaces/sansserif/
 assets/typefaces/serif/

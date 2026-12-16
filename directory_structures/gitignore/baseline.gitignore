@@ -1,0 +1,32 @@
+# Baseline from directory_structures/gitignore/ in the standards repository.
+# Test with bin/check-gitignore there.
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+# Intentionally broad: AppleDouble companions are named ._<any filename>
+._*
+# Finder's custom-icon file is "Icon" plus a carriage return, and the brackets
+# hold that literal character. Never write Icon?, which also matches Icons, and
+# icons/ where git ignores case.
+Icon[]
+
+# Secrets
+.env
+
+# Generated directories. Intentionally broad: each name matches at any depth, so
+# src/build/ is ignored too. Put a leading slash on a name to match only at the
+# root.
+build/
+output/
+tmp/
+logs/
+
+# Private material: kept locally, never committed. Intentionally matches at any
+# depth.
+private/

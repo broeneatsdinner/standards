@@ -1,21 +1,22 @@
+# Multi-node system. Put the baseline from directory_structures/gitignore/ in the
+# standards repository above these entries (see README.md).
+
 # Runtime state
 db/
-logs/
-tmp/
 env/
 keys/
 certs/
 tokens/
 captures/
 
-# Local quarantine
+# Repeated from the baseline on purpose, so this folder copied on its own still
+# keeps raw material and secrets out of git
 private/
-
-# Local environment
 .env
+
+# Local environment variants
 .env.*
 !.env.example
 
-# OS/editor noise
-.DS_Store
+# Editor noise
 *.swp

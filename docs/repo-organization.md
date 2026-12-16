@@ -191,6 +191,10 @@ Generated files should usually be ignored unless they are meaningful artifacts.
 
 `.gitignore` patterns that keep data out of a repository (third-party files, proprietary formats, private records) are safety rules. Write them narrowly and test them, because a pattern can fail in two directions: it can let a forbidden file through, or it can silently hide a source file that should have been committed.
 
+### Start from the baseline
+
+Build a new `.gitignore` from `directory_structures/gitignore/`: `baseline.gitignore` for every repository, plus the fragment for each stack it uses (`python.gitignore`, `node.gitignore`). Its README has the commands. Put the project's own entries after them, in their own commented section. Change shared patterns in the baseline, not in one repository's copy.
+
 ### Case sensitivity depends on the filesystem and on git's configuration
 
 Whether `VOL.*` matches `vol.ts` is not a property of the pattern alone:
@@ -205,6 +209,8 @@ Check the setting with `git config core.ignorecase`. Write patterns that behave 
 
 A pattern written for a data file can match a source file named after it. For example, a game format stores resources in files named `VOL.0`, `VOL.1`, and so on. The pattern `VOL.*` blocks them, but with `core.ignorecase = true` it also matches `vol.ts`, `vol.test.ts`, and any other file named `vol.<anything>`. The source file is never staged, `git status` shows nothing wrong, and the gap is found only when a clone elsewhere fails to build.
 
+The same happens with `Icon?`, a common pattern for the macOS custom-icon file, whose name is `Icon` plus a carriage return. The `?` matches any character, so the pattern hides `Icons`, and `icons/` too when git ignores case. The baseline puts a literal carriage return in brackets instead.
+
 Pin data patterns to what the data actually looks like:
 
 - Match the real name shape: `VOL.[0-9]*`, not `VOL.*`.
@@ -213,6 +219,16 @@ Pin data patterns to what the data actually looks like:
 - When a pattern must stay broad, say in a comment what else it matches.
 
 ### Test both directions with git check-ignore
+
+`bin/check-gitignore` runs the standard test: paths that must be ignored and likely source paths that must not be, under both `core.ignorecase` values. The paths are in `directory_structures/gitignore/check-paths.txt`. It exits non-zero when any path gets the wrong answer:
+
+```text
+bin/check-gitignore --stack python <repo>
+```
+
+It counts only rules in the repository's own `.gitignore` files. A rule in a personal global ignore file (`core.excludesFile`) or `.git/info/exclude` can hide a gap that every other clone would have.
+
+The script does not know a project's own data patterns. Test those by hand:
 
 `git check-ignore` reports which paths are ignored. With `--no-index` it tests the patterns even for paths that are already tracked, paths need not exist, and `-v` names the rule that matched:
 

@@ -1,0 +1,9 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+# Intentionally broad: matches a dist/ directory at any depth
+dist/

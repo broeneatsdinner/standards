@@ -1,0 +1,11 @@
+
+# Node
+node_modules/
+*.tsbuildinfo
+npm-debug.log*
+# Intentionally broad: match these directories at any depth
+coverage/
+dist/
+# Intentionally broad: every .env.<name> variant except the committed example
+.env.*
+!.env.example

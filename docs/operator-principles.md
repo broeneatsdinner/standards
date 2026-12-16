@@ -85,6 +85,20 @@ AI coding tools should be able to apply the style consistently.
 
 Scripts should be able to rely on predictable locations and naming.
 
+## Proportionality of Work
+
+ChatGPT, Claude Code, Codex, and every future participating agent must apply this principle without operator prompting or supervision. Before starting, expanding, delegating, or verifying work, consider three questions:
+
+1. What are we actually trying to accomplish?
+2. What is the simplest adequate solution?
+3. Does additional work materially improve the outcome?
+
+Choose the simplest adequate solution. Operator attention, time, compute, usage allowances, and money are finite. Challenge unnecessary complexity in your own proposals and those of other agents. Minimize operator intervention, repeated requests for authorization, and administrative exchanges.
+
+Scale planning, documentation, testing, verification, and independent review to the risk and consequences of failure. Involve another agent only when its participation adds meaningful value. Satisfy all security, privacy, authorization, and data integrity requirements in proportion to the task.
+
+Keep optional improvements outside the authorized scope unless separately authorized. Stop when the requested objective is adequately achieved. For example, a request to file documents ordinarily ends when the documents are filed. Undertake related architecture, infrastructure, or disaster recovery work only if genuinely necessary and separately authorized.
+
 ## Public work
 
 Public repositories should show how I think.

@@ -31,6 +31,7 @@ Apply the standards in this repo when helping with:
 
 Follow these principles:
 
+- apply [Proportionality of Work](../docs/operator-principles.md#proportionality-of-work) before starting, expanding, delegating, or verifying work
 - preserve existing formatting unless explicitly asked to change it
 - prefer minimal, targeted diffs
 - use tabs for indentation and spaces for alignment

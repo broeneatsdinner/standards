@@ -45,12 +45,13 @@ A request to set up a new repository authorizes:
 - creating files inside the target directory
 - `git init` and the first commit, when the operator answered yes to committing
 - creating a remote and pushing the first commit, at the visibility the operator chose in their answers
+- when the repository needs encrypted backups and the operator has named the backup list: adding the entry, committing it in the backup tool's repository, and re-running that tool's installer (Step 5)
 
 It does not authorize:
 
 - public visibility unless the operator said public in so many words
 - moving, renaming, or deleting source material outside the repository
-- installing scheduled jobs, deploying Pages, or writing to other repositories
+- installing any other scheduled job, deploying Pages, or any other write to another repository
 - writing to the standards repository, even when the new repository reveals a gap; propose the change instead
 
 Moving an existing tool adds one authority, and only after the operator agreed to the tidy-up in their answers: removing the tool from the repository it came from and repointing what calls it (command links, shell functions, aliases), as separate commits in those repositories. Removed files go to the Trash before git records the removal.
@@ -150,8 +151,8 @@ When the repository will have output people read, either add `personality/` from
 3. Remote, as chosen:
     - Private or public on GitHub: `gh repo create <name> --private|--public --source . --remote origin --description "<purpose>"`, then check the remote uses SSH before the first push. `gh` writes the remote in its configured git protocol, which can be HTTPS. If `git remote get-url origin` does not start with `git@github.com:`, run `git remote set-url origin git@github.com:<owner>/<name>.git`. Then `git push -u origin main`. Pushes go over SSH because an HTTPS remote needs a stored login: without one, a push from an agent or script fails when git asks for a username. For public, the OPSEC review comes first and the operator approves the push.
     - None: the repository goes on the operator's backup list (`docs/git-repository-backups.md`).
-4. Backups. Add the repository to the backup list when it has no remote, or when it has one but keeps git-ignored content worth keeping (the answer to question 5). The backup job's files archive includes ignored files, which is the part the remote never sees. When the list lives outside the repository and the operator has not named it, show the line to add instead of writing it.
-5. Verify: the remote's visibility as reported by the host, the remote URL in SSH form (`git@github.com:<owner>/<name>.git` on GitHub), the branch tracking its upstream, the backup list entry when one applies, and a clean `git status`.
+4. Backups. Add the repository to the backup list when it has no remote, or when it has one but keeps git-ignored content worth keeping (the answer to question 5). The backup job's files archive includes ignored files, which is the part the remote never sees. When the list lives outside the repository and the operator has not named it, show the line to add instead of writing it. After editing the list, install and verify the change as described in "Installing a list change" in `docs/git-repository-backups.md`: `bin/install --dry-run`, `bin/install`, then `bin/install --status`, from the backup tool's checkout. Commit the list change there as part of the same task. If the dry run shows unexpected changes, the job is not installed, loaded, and up to date afterwards, or the agent cannot run `zsh` or `launchctl`, stop and give the operator the exact commands to run instead. Problems with past runs do not block; report them as pre-existing.
+5. Verify: the remote's visibility as reported by the host, the remote URL in SSH form (`git@github.com:<owner>/<name>.git` on GitHub), the branch tracking its upstream, the backup list entry when one applies, with the `bin/install --status` output showing the job installed, loaded, and up to date, and a clean `git status`.
 
 ## Step 6: Report
 

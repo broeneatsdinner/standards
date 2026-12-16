@@ -189,6 +189,26 @@ Run the job nightly with a per-user `launchd` agent (`~/Library/LaunchAgents/<la
 
 Install the job by copying the script, the repository list, and the recipients file to a location outside protected folders (for example `~/.local/share/<tool>`), and point the plist there. Re-run the install after any change; the job runs the copy, not the working checkout.
 
+### Installing a list change
+
+An agent that edits the repository list also installs and verifies the change, from the backup tool's checkout:
+
+```text
+bin/install --dry-run   # must show only the files the agent changed
+bin/install
+bin/install --status    # must report installed, loaded, up to date
+```
+
+It reports the `--status` output and commits the list change in the backup tool's repository as part of the same task.
+
+It stops and gives the operator the exact commands to run instead when:
+
+- the dry run shows unexpected changes
+- `--status` reports that the job is not installed, not loaded, or not up to date with the checkout: the agent's own change did not land
+- it cannot run `zsh` or `launchctl` (a sandboxed shell, for example)
+
+Problems with past runs, such as a stale last run or errors in it, do not block, even though they make `--status` exit non-zero. The agent reports them as pre-existing and carries on.
+
 ### Background job limits
 
 A `launchd` job does not have the permissions of a Terminal session. These limits were observed on macOS 27 in October 2026; they may change between releases.
